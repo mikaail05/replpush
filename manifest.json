@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "ReplPush",
+  "version": "1.0.0",
+  "description": "Push your Replit projects to GitHub with one click - simple, fast, and reliable",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "notifications",
+    "https://api.github.com/*",
+    "https://github.com/*",
+    "https://replit.com/*"
+  ],
+  "host_permissions": ["https://replit.com/*", "https://api.github.com/*", "https://github.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://replit.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ReplPush - Sync to GitHub",
+    "default_icon": {
+      "16": "icons/icon-16.jpg",
+      "32": "icons/icon-32.jpg",
+      "48": "icons/icon-48.jpg",
+      "128": "icons/icon-128.jpg"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.jpg",
+    "32": "icons/icon-32.jpg",
+    "48": "icons/icon-48.jpg",
+    "128": "icons/icon-128.jpg"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*", "auth.js"],
+      "matches": ["https://replit.com/*"]
+    }
+  ]
+}

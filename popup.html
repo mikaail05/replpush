@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ReplPush</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+html {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #2D3748;
+  border: none;
+  outline: none;
+}
+
+body {
+  width: 280px;
+  height: 400px;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #2D3748;
+  color: #ffffff;
+  margin: 0;
+  font-size: 13px;
+  overflow: hidden;
+  border-radius: 16px;
+  border: none;
+  outline: none;
+}
+
+.container {
+  background: transparent;
+  padding: 16px 14px;
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+/* Updated logo to use actual ReplPush logo image */
+.replpush-logo {
+  width: 40px;
+  height: 40px;
+  background-image: url('icons/replpush-logo.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.logo-text {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.status-section {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  backdrop-filter: blur(10px);
+}
+
+.status-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.status-item:last-child {
+  margin-bottom: 0;
+}
+
+.status-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #e6edf3;
+}
+
+.status-value {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 13px;
+  gap: 8px;
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.status-connected {
+  background: #7ed321;
+}
+
+.status-disconnected {
+  background: #da3633;
+}
+
+.status-processing {
+  background: #f59e0b;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Updated primary buttons to use coral red from logo */
+.sync-button {
+  width: 100%;
+  height: 44px;
+  background: linear-gradient(145deg, #FF6B6B, #FF5252);
+  border: none;
+  border-radius: 12px;
+  padding: 0 18px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 3px 10px rgba(255, 107, 107, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.sync-button:hover:not(:disabled) {
+  background: linear-gradient(145deg, #FF5252, #FF6B6B);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+}
+
+.sync-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.auth-button {
+  width: 100%;
+  height: 40px;
+  background: linear-gradient(145deg, #FF6B6B, #FF5252);
+  border: none;
+  border-radius: 10px;
+  padding: 0 18px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.auth-button:hover:not(:disabled) {
+  background: linear-gradient(145deg, #FF5252, #FF6B6B);
+  transform: translateY(-2px);
+}
+
+.secondary-button {
+  width: 100%;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 0 16px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.footer-status {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  right: 14px;
+  text-align: center;
+  font-size: 10px;
+  color: #7d8590;
+  font-weight: 500;
+}
+
+.status-indicator-footer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.connection-dot {
+  width: 6px;
+  height: 6px;
+  background: #7ed321;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.view {
+  display: none;
+  height: 100%;
+}
+
+.view:not(.hidden) {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-view {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.auth-description {
+  font-size: 12px;
+  color: #e6edf3;
+  line-height: 1.4;
+  max-width: 240px;
+  text-align: center;
+}
+
+.code-view {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.auth-code {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+  min-width: 160px;
+}
+
+.auth-code:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.code-instructions {
+  font-size: 10px;
+  color: #7d8590;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.status {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 20px);
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  text-align: center;
+  white-space: normal;
+}
+
+.status.success {
+  background: rgba(46, 160, 67, 0.9);
+  color: #ffffff;
+}
+
+.status.error {
+  background: rgba(218, 54, 51, 0.9);
+  color: #ffffff;
+}
+
+.status.info {
+  background: rgba(31, 111, 235, 0.9);
+  color: #ffffff;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.logout-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: #7d8590;
+  font-size: 10px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: color 0.2s ease;
+}
+
+.logout-btn:hover {
+  color: #ffffff;
+}
+
+.user-status {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.logged-in-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: #e6edf3;
+  margin-bottom: 8px;
+}
+
+.ready-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #7ed321;
+  font-weight: 500;
+}
+
+.checkmark {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #7ed321;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+}
+
+.not-replit-view {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.btn-icon {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.progress-section {
+  width: 100%;
+  margin-top: 16px;
+  display: none;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+/* Updated progress bar to use coral red */
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FF6B6B, #FF5252);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+.progress-text {
+  font-size: 11px;
+  color: #7d8590;
+  text-align: center;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Updated header to use ReplPush logo and branding -->
+    <div class="header">
+      <div class="replpush-logo"></div>
+      <h1 class="logo-text">ReplPush</h1>
+    </div>
+
+    <!-- Authentication View -->
+    <div id="authView" class="view auth-view">
+      <p class="auth-description">
+        Connect your GitHub account to sync Replit projects with minimal permissions.
+      </p>
+      <button id="authButton" class="auth-button">
+        Authenticate with GitHub
+      </button>
+    </div>
+
+    <!-- Code Input View -->
+    <div id="codeView" class="view code-view hidden">
+      <p class="auth-description"><strong>Step 1:</strong> Copy this code</p>
+      <div id="authCode" class="auth-code">Loading…</div>
+      <button id="openGitHubBtn" class="auth-button">
+        Step 2: Open GitHub & Enter Code
+      </button>
+      <p class="code-instructions">You can close this popup—authentication continues in the background</p>
+    </div>
+
+    <!-- Main View (Logged In) -->
+    <div id="mainView" class="view hidden">
+      <div class="status-section">
+        <div class="status-item">
+          <span class="status-label">GitHub</span>
+          <div class="status-value">
+            <span id="github-status">Connected</span>
+            <div id="github-indicator" class="status-indicator status-connected"></div>
+          </div>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Replit Project</span>
+          <div class="status-value">
+            <span id="replit-status">Detected</span>
+            <div id="replit-indicator" class="status-indicator status-connected"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="user-status">
+          <div id="userInfo" class="logged-in-text"></div>
+          <div class="ready-status">
+            <div class="checkmark">✓</div>
+            Ready to sync
+          </div>
+        </div>
+        
+        <button id="syncButton" class="sync-button">
+          <svg class="btn-icon" viewBox="0 0 24 24">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+          SYNC TO GITHUB
+        </button>
+        
+        <button id="viewRepoBtn" class="secondary-button hidden">
+          View Repository
+        </button>
+
+        <div id="progressSection" class="progress-section">
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <div id="progressText" class="progress-text">Preparing sync...</div>
+        </div>
+      </div>
+      
+      <div class="footer-status">
+        <div class="status-indicator-footer">
+          <div class="connection-dot"></div>
+          GitHub connected • Auto-sync enabled
+        </div>
+      </div>
+      
+      <button id="logoutButton" class="logout-btn">Logout</button>
+    </div>
+
+    <!-- Not Replit View -->
+    <div id="notReplitView" class="view not-replit-view hidden">
+      <p class="auth-description">
+        ReplPush works only on Replit projects.<br />Please go to <strong>replit.com</strong> and open a project to sync your code.
+      </p>
+      <button id="goReplitBtn" class="auth-button">Go to Replit</button>
+    </div>
+
+    <!-- Status Messages -->
+    <div id="status" class="status hidden"></div>
+  </div>
+  
+  <script src="auth.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
